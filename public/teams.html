@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teams</title>
+  <meta charset="UTF-8">
+</head>
+<body>
+  <h2>Teams</h2>
+  <button onclick="loadTeams()">Split Teams</button>
+  <div id="teams"></div>
+
+  <script>
+    async function loadTeams() {
+      const res = await fetch("/teams");
+      const data = await res.json();
+      let html = "";
+      data.forEach((team) => {
+        html += `<h3>జట్టు ${team.name}</h3><ul>`;
+        team.members.forEach(m => html += `<li>${m.name} (${m.gender})</li>`);
+        html += "</ul>";
+      });
+      document.getElementById("teams").innerHTML = html;
+    }
+  </script>
+</body>
+</html>

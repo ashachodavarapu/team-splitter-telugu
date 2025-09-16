@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Team Registration</title>
+  <meta charset="UTF-8">
+</head>
+<body>
+  <h2>Enter your details</h2>
+  <form id="regForm">
+    <input type="text" id="name" placeholder="Name" required />
+    <select id="gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="msg"></p>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const gender = document.getElementById("gender").value;
+
+      const res = await fetch("/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, gender })
+      });
+
+      if (res.ok) {
+        document.getElementById("msg").innerText = "Registered successfully!";
+      } else {
+        document.getElementById("msg").innerText = "Error registering.";
+      }
+    });
+  </script>
+</body>
+</html>
